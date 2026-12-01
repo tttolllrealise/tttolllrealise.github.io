@@ -5,3 +5,4 @@ AGENTS.MD
 *.pem
 *.key
 gh_keys/
+.idea
