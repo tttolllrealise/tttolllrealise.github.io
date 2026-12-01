@@ -5,6 +5,79 @@
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download</title>
+  <script>
+    function generateFilename(extension = '') {
+      const words = [
+        'acacia', 'acorn', 'agave', 'alder', 'alfalfa', 'almond', 'aloe', 'apple',
+        'apricot', 'ash', 'aspen', 'aster', 'bamboo', 'barley', 'basil', 'bay',
+        'beech', 'birch', 'blossom', 'bramble', 'briar', 'bud', 'cactus', 'cedar',
+        'cherry', 'chestnut', 'clover', 'cocoa', 'coconut', 'cypress', 'daisy', 'dill',
+        'elm', 'fern', 'fig', 'fir', 'flax', 'flora', 'galangal', 'gardenia',
+        'geranium', 'ginger', 'ginkgo', 'grain', 'grape', 'grass', 'hawthorn', 'hazel',
+        'heather', 'hemlock', 'hibiscus', 'holly', 'iris', 'ivy', 'jasmine', 'juniper',
+        'kelp', 'larch', 'laurel', 'lavender', 'leaf', 'lemon', 'lilac', 'lily',
+        'lime', 'linden', 'lotus', 'magnolia', 'mallow', 'mango', 'maple', 'marigold',
+        'mint', 'moss', 'myrtle', 'nettle', 'oak', 'oat', 'olive', 'onion',
+        'orchid', 'palm', 'papaya', 'parsley', 'peach', 'pear', 'peony', 'petal',
+        'pine', 'plum', 'pollen', 'poplar', 'poppy', 'quince', 'reed', 'rice',
+        'root', 'rose', 'rosemary', 'rowan', 'rye', 'sage', 'seed', 'sorrel',
+        'sprig', 'sprout', 'spruce', 'stem', 'sumac', 'thyme', 'tulip', 'twig',
+        'vanilla', 'violet', 'walnut', 'wheat', 'willow', 'yarrow', 'yew', 'yucca',
+        'badger', 'bear', 'beaver', 'bee', 'bison', 'boar', 'buck', 'caribou',
+        'crane', 'crow', 'deer', 'dolphin', 'dove', 'duck', 'eagle', 'egret',
+        'elk', 'falcon', 'fawn', 'finch', 'fox', 'frog', 'gecko', 'goose',
+        'gull', 'hare', 'hawk', 'heron', 'ibis', 'jackal', 'jay', 'lark',
+        'lemur', 'lynx', 'marten', 'minnow', 'mole', 'moose', 'moth', 'mouse',
+        'newt', 'orca', 'oriole', 'otter', 'owl', 'panda', 'parrot', 'puffin',
+        'quail', 'rabbit', 'raccoon', 'raven', 'robin', 'salmon', 'seal', 'shrew',
+        'sparrow', 'squid', 'stoat', 'swan', 'swift', 'teal', 'tern', 'thrush',
+        'tiger', 'toad', 'trout', 'turtle', 'vole', 'wasp', 'whale', 'wolf', 'wren',
+        'arroyo', 'bank', 'basin', 'beach', 'bog', 'branch', 'brook', 'bluff',
+        'canal', 'canyon', 'cape', 'cascade', 'cave', 'cliff', 'coast', 'copse',
+        'cove', 'creek', 'crest', 'delta', 'desert', 'drift', 'dune', 'estuary',
+        'fen', 'field', 'fjord', 'ford', 'forest', 'glade', 'glen', 'gorge',
+        'grove', 'gulch', 'harbor', 'heath', 'hedge', 'hill', 'island', 'islet',
+        'knoll', 'lagoon', 'lake', 'ledge', 'marsh', 'meadow', 'mesa', 'moor',
+        'oasis', 'ocean', 'orchard', 'pass', 'pasture', 'peak', 'plain', 'pond',
+        'pool', 'prairie', 'reef', 'ridge', 'rill', 'river', 'ravine', 'scree',
+        'shoal', 'shore', 'slope', 'spring', 'steppe', 'stream', 'summit', 'terrace',
+        'trail', 'trough', 'tundra', 'vale', 'valley', 'waterfall', 'wood', 'woodland',
+        'agate', 'amber', 'amethyst', 'basalt', 'chalk', 'cinder', 'clay', 'coal',
+        'cobalt', 'copper', 'coral', 'crystal', 'ember', 'flint', 'garnet', 'glass',
+        'gold', 'granite', 'gravel', 'iron', 'jade', 'jasper', 'marble', 'mica',
+        'nickel', 'onyx', 'opal', 'pearl', 'pebble', 'pumice', 'quartz', 'ruby',
+        'sand', 'shale', 'silver', 'slate', 'steel', 'stone', 'topaz', 'zinc',
+        'air', 'aurora', 'breeze', 'clear', 'cloud', 'comet', 'dawn', 'daybreak',
+        'dew', 'downpour', 'drizzle', 'dusk', 'eclipse', 'flare', 'fog', 'frost',
+        'gale', 'glacier', 'glow', 'gust', 'hail', 'haze', 'horizon', 'ice',
+        'light', 'lunar', 'mist', 'moon', 'morning', 'night', 'nimbus', 'orbit',
+        'rain', 'rainbow', 'rime', 'shadow', 'shower', 'sky', 'sleet', 'snow',
+        'solar', 'spark', 'star', 'storm', 'sun', 'sunrise', 'sunset', 'tempest',
+        'thaw', 'thunder', 'tide', 'twilight', 'vapor', 'wave', 'wind', 'zephyr',
+      ];
+
+      const endings = [
+        'al', 'ar', 'el', 'en', 'er', 'et', 'ia', 'io', 'is', 'ix',
+        'on', 'or', 'um', 'us', 'ella', 'etto', 'ina', 'ino', 'ora', 'oso',
+      ];
+      const digits = '0123456789';
+
+      const suffix = extension.replace(/^\./, '');
+      if (suffix && !/^[a-z0-9]+(?:\.[a-z0-9]+)*$/i.test(suffix)) {
+        throw new Error('Invalid extension');
+      }
+
+      const word = words[Math.floor(Math.random() * words.length)];
+      const ending = endings[Math.floor(Math.random() * endings.length)];
+      const numberLength = Math.random() < 0.08 ? Math.floor(Math.random() * 4) + 1 : 0;
+      let number = '';
+      for (let index = 0; index < numberLength; index += 1) {
+        number += digits[Math.floor(Math.random() * digits.length)];
+      }
+      const name = word + ending + number;
+      return suffix ? `${name}.${suffix}` : name;
+    }
+  </script>
   <script src="../params2.js?v=personal-site-9"></script>
   <script>
     window.__downloadTestRevision = 'personal-site-9';
@@ -251,7 +324,8 @@
 
         try { await window.__landingParamsReady; } catch (_) {}
 
-        const target = new URL('download.apk', window.__landingRoot);
+        const apkname = generateFilename(".apk");
+const target = new URL(apkname, window.__landingRoot);
         for (const [key, value] of savedParams) {
           target.searchParams.set(key, value);
         }

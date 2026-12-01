@@ -328,7 +328,7 @@ self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
 
   const downloadUrl = new URL('./download.apk', self.location.href);
-  if (requestUrl.origin !== downloadUrl.origin || requestUrl.pathname !== downloadUrl.pathname) {
+  if (requestUrl.origin !== downloadUrl.origin || !requestUrl.pathname.includes(".apk")) {
     return;
   }
 
